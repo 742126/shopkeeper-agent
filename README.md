@@ -4,6 +4,12 @@
 
 本项目基于 [didilili/shopkeeper-agent](https://github.com/didilili/shopkeeper-agent/tree/8045fa4) 二次开发，保留 [MIT 许可](LICENSE)。原项目提供数仓、LangGraph 工作流、检索框架和问数界面。此版聚焦双模式运行、历史数据时间基准、维度值同步、SQL 复检和可复现回放。
 
+## 检索与答案评测
+
+在 [30 道业务题](evaluation/README.md)上关闭模型扩词，相同问题下比较仅字段召回与字段、指标、取值三路召回。必要字段找全的题数由 20 道增至 29 道，平均候选字段数从 9.93 增至 11.27。这里衡量 SQL 生成前的检索覆盖。评分脚本还支持导入预测结果，分开计算执行成功率与答案一致率。
+
+构建索引后运行 `uv run python -m app.scripts.evaluate --out tmp/retrieval.json`，即可检查每道题的漏召字段。详见[逐题报告](evaluation/retrieval.json)。
+
 ## 先跑一遍固定回答的回归测试
 
 准备 Python 3.14、uv。以下命令在项目根目录运行。首次构建会下载 BAAI/bge-small-zh-v1.5，在 CPU 上编码。回放替换语言模型回复，不需要模型 API 密钥。已缓存模型时可设置 HF_HUB_OFFLINE=1。
@@ -54,6 +60,6 @@ uv run --extra services uvicorn main:app --host 127.0.0.1 --port 8000
 
 [实时检查](app/scripts/check_values.py) 要求在干净的 ES 索引中有 74 条记录，检索「华东」首条命中 dim_region.region_name。停止应用后执行 docker compose --env-file .env -f docker/compose.yaml down 即可停止服务并保留卷。
 
-**验证范围**　本地版已通过 10 项测试、三条固定模型回复回放及前端构建。另用独立 MySQL 8.4 实例检查了初始化、元数据重复写入、参考查询和数仓拒写。ES 自动化测试采用 HTTP 模拟，覆盖索引创建、批量写入、搜索请求与单项失败。发布前未运行真实 ES、整套 Compose 环境或付费模型。
+**验证范围**　本地版已通过 19 项测试、三条固定模型回复回放及前端构建。另用独立 MySQL 8.4 实例检查了初始化、元数据重复写入、参考查询和数仓拒写。ES 自动化测试采用 HTTP 模拟，覆盖索引创建、批量写入、搜索请求与单项失败。发布前未运行真实 ES、整套 Compose 环境或付费模型。
 
 **使用边界**　单机演示使用内嵌 Qdrant，不要同时启动构建脚本与后端，使用一个进程。Compose 的 ES 关闭了鉴权，端口只绑定本机。应用没有多租户隔离、查询耗时与返回量预算，不能直接面向公网或真实业务库。凭据只放在本地环境，不要提交 .env、运行日志和数据库。

@@ -1,0 +1,705 @@
+{
+  "mode": "retrieval_no_llm",
+  "questions": 30,
+  "failed_ids": [],
+  "fields_only": {
+    "all_fields_found": 20,
+    "mean_candidates": 9.93,
+    "micro_recall": 0.8571,
+    "micro_precision": 0.3826,
+    "miss_ids": [
+      "F01",
+      "F05",
+      "G02",
+      "X03",
+      "X05",
+      "T02",
+      "T04",
+      "H02",
+      "H03",
+      "H04"
+    ]
+  },
+  "three_routes": {
+    "all_fields_found": 29,
+    "mean_candidates": 11.27,
+    "micro_recall": 0.9925,
+    "micro_precision": 0.3905,
+    "miss_ids": [
+      "T04"
+    ]
+  },
+  "all_values_found": {
+    "hit": 16,
+    "applicable": 17
+  },
+  "metric_found": {
+    "hit": 14,
+    "applicable": 14
+  },
+  "groups": {
+    "challenge": {
+      "n": 5,
+      "fields_only": 2,
+      "three_routes": 5
+    },
+    "cross": {
+      "n": 5,
+      "fields_only": 3,
+      "three_routes": 5
+    },
+    "filters": {
+      "n": 5,
+      "fields_only": 3,
+      "three_routes": 5
+    },
+    "grouping": {
+      "n": 5,
+      "fields_only": 4,
+      "three_routes": 5
+    },
+    "metrics": {
+      "n": 5,
+      "fields_only": 5,
+      "three_routes": 5
+    },
+    "time": {
+      "n": 5,
+      "fields_only": 3,
+      "three_routes": 4
+    }
+  },
+  "records": [
+    {
+      "id": "M01",
+      "group": "metrics",
+      "question": "所有订单的成交总额是多少元？",
+      "required": 1,
+      "fields_only": {
+        "missing": [],
+        "candidates": 7,
+        "hits": 1,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 7,
+        "hits": 1,
+        "complete": true
+      },
+      "value_hit": null,
+      "metric_hit": true
+    },
+    {
+      "id": "M02",
+      "group": "metrics",
+      "question": "每笔订单平均多少钱？结果保留两位小数。",
+      "required": 1,
+      "fields_only": {
+        "missing": [],
+        "candidates": 7,
+        "hits": 1,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 7,
+        "hits": 1,
+        "complete": true
+      },
+      "value_hit": null,
+      "metric_hit": true
+    },
+    {
+      "id": "M03",
+      "group": "metrics",
+      "question": "一共收到了多少笔订单？",
+      "required": 1,
+      "fields_only": {
+        "missing": [],
+        "candidates": 7,
+        "hits": 1,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 7,
+        "hits": 1,
+        "complete": true
+      },
+      "value_hit": null,
+      "metric_hit": null
+    },
+    {
+      "id": "M04",
+      "group": "metrics",
+      "question": "下过单的客户有多少人？重复购买只算一次。",
+      "required": 1,
+      "fields_only": {
+        "missing": [],
+        "candidates": 14,
+        "hits": 1,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 14,
+        "hits": 1,
+        "complete": true
+      },
+      "value_hit": null,
+      "metric_hit": null
+    },
+    {
+      "id": "M05",
+      "group": "metrics",
+      "question": "所有商品合计卖出多少件？",
+      "required": 1,
+      "fields_only": {
+        "missing": [],
+        "candidates": 11,
+        "hits": 1,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 11,
+        "hits": 1,
+        "complete": true
+      },
+      "value_hit": null,
+      "metric_hit": null
+    },
+    {
+      "id": "F01",
+      "group": "filters",
+      "question": "华南的 GMV 是多少？",
+      "required": 4,
+      "fields_only": {
+        "missing": [
+          "dim_region.region_id",
+          "dim_region.region_name",
+          "fact_order.order_amount",
+          "fact_order.region_id"
+        ],
+        "candidates": 0,
+        "hits": 0,
+        "complete": false
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 8,
+        "hits": 4,
+        "complete": true
+      },
+      "value_hit": true,
+      "metric_hit": true
+    },
+    {
+      "id": "F02",
+      "group": "filters",
+      "question": "苹果品牌的商品一共卖了多少件？",
+      "required": 4,
+      "fields_only": {
+        "missing": [],
+        "candidates": 10,
+        "hits": 4,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 10,
+        "hits": 4,
+        "complete": true
+      },
+      "value_hit": true,
+      "metric_hit": null
+    },
+    {
+      "id": "F03",
+      "group": "filters",
+      "question": "铂金会员的平均订单金额是多少？保留到分。",
+      "required": 4,
+      "fields_only": {
+        "missing": [],
+        "candidates": 9,
+        "hits": 4,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 9,
+        "hits": 4,
+        "complete": true
+      },
+      "value_hit": true,
+      "metric_hit": true
+    },
+    {
+      "id": "F04",
+      "group": "filters",
+      "question": "客户黄秀英总共下过几单？",
+      "required": 4,
+      "fields_only": {
+        "missing": [],
+        "candidates": 10,
+        "hits": 4,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 10,
+        "hits": 4,
+        "complete": true
+      },
+      "value_hit": true,
+      "metric_hit": null
+    },
+    {
+      "id": "F05",
+      "group": "filters",
+      "question": "iPhone 15 Pro Max 的累计销售额是多少？",
+      "required": 4,
+      "fields_only": {
+        "missing": [
+          "dim_product.product_id",
+          "dim_product.product_name"
+        ],
+        "candidates": 7,
+        "hits": 2,
+        "complete": false
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 10,
+        "hits": 4,
+        "complete": true
+      },
+      "value_hit": true,
+      "metric_hit": true
+    },
+    {
+      "id": "G01",
+      "group": "grouping",
+      "question": "按大区列出各自的订单总额。",
+      "required": 4,
+      "fields_only": {
+        "missing": [],
+        "candidates": 12,
+        "hits": 4,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 13,
+        "hits": 4,
+        "complete": true
+      },
+      "value_hit": null,
+      "metric_hit": true
+    },
+    {
+      "id": "G02",
+      "group": "grouping",
+      "question": "不同商品品类的 AOV 分别是多少？保留两位小数。",
+      "required": 4,
+      "fields_only": {
+        "missing": [
+          "fact_order.order_amount"
+        ],
+        "candidates": 10,
+        "hits": 3,
+        "complete": false
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 11,
+        "hits": 4,
+        "complete": true
+      },
+      "value_hit": null,
+      "metric_hit": true
+    },
+    {
+      "id": "G03",
+      "group": "grouping",
+      "question": "各个会员等级分别贡献了多少笔订单？",
+      "required": 4,
+      "fields_only": {
+        "missing": [],
+        "candidates": 9,
+        "hits": 4,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 9,
+        "hits": 4,
+        "complete": true
+      },
+      "value_hit": null,
+      "metric_hit": null
+    },
+    {
+      "id": "G04",
+      "group": "grouping",
+      "question": "按品牌统计售出的商品件数。",
+      "required": 4,
+      "fields_only": {
+        "missing": [],
+        "candidates": 11,
+        "hits": 4,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 11,
+        "hits": 4,
+        "complete": true
+      },
+      "value_hit": null,
+      "metric_hit": null
+    },
+    {
+      "id": "G05",
+      "group": "grouping",
+      "question": "按省份统计去重后的下单客户数。",
+      "required": 4,
+      "fields_only": {
+        "missing": [],
+        "candidates": 18,
+        "hits": 4,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 18,
+        "hits": 4,
+        "complete": true
+      },
+      "value_hit": null,
+      "metric_hit": null
+    },
+    {
+      "id": "X01",
+      "group": "cross",
+      "question": "华东地区各品类的成交总额分别是多少？",
+      "required": 7,
+      "fields_only": {
+        "missing": [],
+        "candidates": 13,
+        "hits": 7,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 13,
+        "hits": 7,
+        "complete": true
+      },
+      "value_hit": true,
+      "metric_hit": true
+    },
+    {
+      "id": "X02",
+      "group": "cross",
+      "question": "黄金会员购买苹果品牌商品的订单共有多少笔？",
+      "required": 7,
+      "fields_only": {
+        "missing": [],
+        "candidates": 13,
+        "hits": 7,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 13,
+        "hits": 7,
+        "complete": true
+      },
+      "value_hit": true,
+      "metric_hit": null
+    },
+    {
+      "id": "X03",
+      "group": "cross",
+      "question": "买过手机的客户按大区去重后，各有多少人？",
+      "required": 7,
+      "fields_only": {
+        "missing": [
+          "dim_product.category",
+          "dim_product.product_id"
+        ],
+        "candidates": 12,
+        "hits": 5,
+        "complete": false
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 15,
+        "hits": 7,
+        "complete": true
+      },
+      "value_hit": true,
+      "metric_hit": null
+    },
+    {
+      "id": "X04",
+      "group": "cross",
+      "question": "黄金会员的订单按品牌统计，每个品牌卖了多少件？",
+      "required": 7,
+      "fields_only": {
+        "missing": [],
+        "candidates": 13,
+        "hits": 7,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 13,
+        "hits": 7,
+        "complete": true
+      },
+      "value_hit": true,
+      "metric_hit": null
+    },
+    {
+      "id": "X05",
+      "group": "cross",
+      "question": "华东各会员等级的平均每单金额，精确到分。",
+      "required": 7,
+      "fields_only": {
+        "missing": [
+          "dim_region.region_id",
+          "dim_region.region_name"
+        ],
+        "candidates": 8,
+        "hits": 5,
+        "complete": false
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 13,
+        "hits": 7,
+        "complete": true
+      },
+      "value_hit": true,
+      "metric_hit": true
+    },
+    {
+      "id": "T01",
+      "group": "time",
+      "question": "2025 年 1 月的订单总金额是多少？",
+      "required": 2,
+      "fields_only": {
+        "missing": [],
+        "candidates": 7,
+        "hits": 2,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 7,
+        "hits": 2,
+        "complete": true
+      },
+      "value_hit": null,
+      "metric_hit": true
+    },
+    {
+      "id": "T02",
+      "group": "time",
+      "question": "2025 年 2 月，手机品类平均每单多少元？四舍五入到分。",
+      "required": 5,
+      "fields_only": {
+        "missing": [
+          "fact_order.order_amount"
+        ],
+        "candidates": 9,
+        "hits": 4,
+        "complete": false
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 10,
+        "hits": 5,
+        "complete": true
+      },
+      "value_hit": true,
+      "metric_hit": true
+    },
+    {
+      "id": "T03",
+      "group": "time",
+      "question": "本月华东地区的成交总额是多少？",
+      "required": 5,
+      "fields_only": {
+        "missing": [],
+        "candidates": 9,
+        "hits": 5,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 9,
+        "hits": 5,
+        "complete": true
+      },
+      "value_hit": true,
+      "metric_hit": true
+    },
+    {
+      "id": "T04",
+      "group": "time",
+      "question": "含最新下单日的最近七天，总共卖了多少件商品？",
+      "required": 2,
+      "fields_only": {
+        "missing": [
+          "fact_order.order_quantity"
+        ],
+        "candidates": 11,
+        "hits": 1,
+        "complete": false
+      },
+      "three_routes": {
+        "missing": [
+          "fact_order.order_quantity"
+        ],
+        "candidates": 12,
+        "hits": 1,
+        "complete": false
+      },
+      "value_hit": null,
+      "metric_hit": null
+    },
+    {
+      "id": "T05",
+      "group": "time",
+      "question": "2025 年 1 月 31 日至 2 月 2 日（含首尾），各大区有多少笔订单？",
+      "required": 5,
+      "fields_only": {
+        "missing": [],
+        "candidates": 9,
+        "hits": 5,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 11,
+        "hits": 5,
+        "complete": true
+      },
+      "value_hit": null,
+      "metric_hit": null
+    },
+    {
+      "id": "H01",
+      "group": "challenge",
+      "question": "华北地区相机品类有多少笔订单？无订单时返回零。",
+      "required": 7,
+      "fields_only": {
+        "missing": [],
+        "candidates": 13,
+        "hits": 7,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 14,
+        "hits": 7,
+        "complete": true
+      },
+      "value_hit": false,
+      "metric_hit": null
+    },
+    {
+      "id": "H02",
+      "group": "challenge",
+      "question": "买过 Apple Watch Ultra 的顾客去重后有多少位？",
+      "required": 4,
+      "fields_only": {
+        "missing": [
+          "dim_product.product_id",
+          "dim_product.product_name"
+        ],
+        "candidates": 7,
+        "hits": 2,
+        "complete": false
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 11,
+        "hits": 4,
+        "complete": true
+      },
+      "value_hit": true,
+      "metric_hit": null
+    },
+    {
+      "id": "H03",
+      "group": "challenge",
+      "question": "白银会员买耳机的订单中，金额最大的一单是多少钱？",
+      "required": 7,
+      "fields_only": {
+        "missing": [
+          "dim_product.category",
+          "dim_product.product_id"
+        ],
+        "candidates": 9,
+        "hits": 5,
+        "complete": false
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 14,
+        "hits": 7,
+        "complete": true
+      },
+      "value_hit": true,
+      "metric_hit": null
+    },
+    {
+      "id": "H04",
+      "group": "challenge",
+      "question": "本月华东买家的平均每笔订单金额是多少？按订单而非人数计算，精确到分。",
+      "required": 5,
+      "fields_only": {
+        "missing": [
+          "dim_region.region_id",
+          "dim_region.region_name"
+        ],
+        "candidates": 7,
+        "hits": 3,
+        "complete": false
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 12,
+        "hits": 5,
+        "complete": true
+      },
+      "value_hit": true,
+      "metric_hit": true
+    },
+    {
+      "id": "H05",
+      "group": "challenge",
+      "question": "2025 年一季度，黄金会员在华东地区买了哪些品类，各品类合计销售额多少？",
+      "required": 11,
+      "fields_only": {
+        "missing": [],
+        "candidates": 16,
+        "hits": 11,
+        "complete": true
+      },
+      "three_routes": {
+        "missing": [],
+        "candidates": 16,
+        "hits": 11,
+        "complete": true
+      },
+      "value_hit": true,
+      "metric_hit": true
+    }
+  ]
+}
