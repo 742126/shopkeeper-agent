@@ -1,0 +1,41 @@
+﻿[project]
+name = "shopkeeper-agent"
+version = "0.1.0"
+description = "电商智能问数系统 - Text-to-SQL Agent with LangGraph"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "httpx>=0.27",
+    "langchain-openai>=1.0",
+    "sqlglot>=26",
+    "aiosqlite>=0.20.0",
+    "fastapi[standard]>=0.135.3",
+    "jieba>=0.42.1",
+    "langchain>=1.2.15",
+    "langchain-deepseek>=1.0.1",
+    "langchain-huggingface>=1.2.1",
+    "langgraph>=1.1.6",
+    "loguru>=0.7.3",
+    "omegaconf>=2.3.0",
+    "python-dotenv>=1.2.2",
+    "pyyaml>=6.0.3",
+    "qdrant-client>=1.17.1",
+    "sentence-transformers>=3.0.0",
+    "sqlalchemy>=2.0.49",
+]
+
+[project.optional-dependencies]
+services = ["aiomysql>=0.2", "cryptography>=44"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.11.0",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]

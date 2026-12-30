@@ -1,0 +1,36 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: meta
+      MYSQL_USER: shop
+      MYSQL_PASSWORD: ${SHOP_MYSQL_PASSWORD:?Set SHOP_MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:${SHOP_MYSQL_PORT:-3306}:3306"
+    volumes:
+      - shopdb:/var/lib/mysql
+      - ./mysql/dw.sql:/docker-entrypoint-initdb.d/01-dw.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+  es:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.0
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports:
+      - "127.0.0.1:${SHOP_ES_PORT:-9200}:9200"
+    volumes:
+      - shopes:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9200/_cluster/health"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+volumes:
+  shopdb:
+  shopes:
