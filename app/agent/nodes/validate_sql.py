@@ -35,11 +35,11 @@ async def validate_sql(state: DataAgentState, runtime: Runtime[DataAgentContext]
             return {"error": None}
         except Exception as e:
             # 不抛出异常中断图执行，而是把错误写入状态，供条件分支进入 correct_sql
-            logger.info(f"SQL校验未通过：{str(e)}")
+            logger.info("SQL 校验未通过：{}", type(e).__name__)
             writer({"type": "progress", "step": step, "status": "error"})
             return {"error": str(e)}
 
     except Exception as e:
-        logger.error(f"{step} failed: {e}")
+        logger.error("{} failed: {}", step, type(e).__name__)
         writer({"type": "progress", "step": step, "status": "error"})
         raise

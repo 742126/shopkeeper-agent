@@ -31,7 +31,7 @@ export function Composer({
     };
 
     const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
-        if (event.key === "Enter" && !event.shiftKey) {
+        if (!event.nativeEvent.isComposing && event.key === "Enter" && !event.shiftKey) {
             event.preventDefault();
             if (!disabled) onSubmit();
         }
@@ -51,6 +51,7 @@ export function Composer({
                     value={value}
                     onChange={(event) => onChange(event.target.value)}
                     onKeyDown={onKeyDown}
+                    maxLength={500}
                     rows={1}
                     placeholder="问一个电商数据问题..."
                     className="max-h-36 min-h-11 flex-1 resize-none bg-transparent px-2 py-3 text-[15px] leading-6 text-ink outline-none placeholder:text-ink/35"

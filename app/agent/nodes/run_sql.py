@@ -25,12 +25,12 @@ async def run_sql(state: DataAgentState, runtime: Runtime[DataAgentContext]):
         dw_mysql_repository = runtime.context["dw_mysql_repository"]
 
         # 真实数据库访问统一封装在仓储层，节点只负责从状态取 SQL 并触发执行
-        result = await dw_mysql_repository.run(sql)
-        logger.info("查询返回 {} 行", len(result))
+        result, truncated = await dw_mysql_repository.run_page(sql)
+        logger.info("查询返回 {} 行，结果截断={}", len(result), truncated)
         writer({"type": "progress", "step": step, "status": "success"})
-        writer({"type": "result", "data": result})
+        writer({"type": "result", "data": result, "truncated": truncated})
 
     except Exception as e:
-        logger.error(f"{step} failed: {e}")
+        logger.error("{} failed: {}", step, type(e).__name__)
         writer({"type": "progress", "step": step, "status": "error"})
         raise

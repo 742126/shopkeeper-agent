@@ -12,6 +12,7 @@ from sqlglot import exp
 from app.clients.mysql_client_manager import DATA, MODE
 
 TABLES = {"fact_order", "dim_date", "dim_region", "dim_customer", "dim_product"}
+MAX_RESULT_ROWS = 500
 
 
 def check_query(sql, dialect):
@@ -42,6 +43,54 @@ def check_query(sql, dialect):
             }
         ):
             raise ValueError("Unsupported operation")
+    return tree
+
+
+def _row_count(clause):
+    """Only ordinary literal LIMIT/OFFSET have unambiguous row semantics."""
+    value = clause.expression
+    if (
+        not isinstance(value, exp.Literal)
+        or value.is_string
+        or not re.fullmatch(r"[0-9]+", value.this)
+        or clause.expressions
+        or clause.args.get("limit_options")
+    ):
+        raise ValueError("Expected a non-negative integer LIMIT or OFFSET")
+    return int(value.this)
+
+
+def prepare_sql(sql: str, dialect: str) -> str:
+    """Bound the final result only. One extra row distinguishes 500 from >500."""
+    tree = check_query(sql, dialect)
+    limit = tree.args.get("limit")
+    offset = tree.args.get("offset")
+    if offset is not None:
+        if limit is None or not isinstance(offset, exp.Offset):
+            raise ValueError("OFFSET requires a literal LIMIT")
+        _row_count(offset)
+
+    probe = MAX_RESULT_ROWS + 1
+    if limit is None:
+        # A new line keeps the cap outside any trailing line comment.
+        bounded = sql.rstrip().removesuffix(";") + f"\nLIMIT {probe}"
+    else:
+        if not isinstance(limit, exp.Limit):
+            raise ValueError("Unsupported row limit")
+        if _row_count(limit) <= probe:
+            return sql
+        # Only replace the outer count, even for LIMIT offset,count. Reprinting
+        # the whole AST could change unaliased column names or dialect syntax.
+        count = limit.expression
+        start, end = count.meta.get("start"), count.meta.get("end")
+        if start is None or end is None or sql[start : end + 1] != count.this:
+            raise ValueError("Cannot locate LIMIT count")
+        bounded = sql[:start] + str(probe) + sql[end + 1 :]
+
+    outer = check_query(bounded, dialect).args.get("limit")
+    if not isinstance(outer, exp.Limit) or _row_count(outer) != probe:
+        raise ValueError("Cannot enforce result size")
+    return bounded
 
 
 class DWMySQLRepository:
@@ -94,10 +143,17 @@ class DWMySQLRepository:
         return tuple(row)
 
     async def validate(self, sql):
-        check_query(sql, self.dialect)
-        await self.session.execute(text(f"EXPLAIN {sql}"))
+        bounded = prepare_sql(sql, self.dialect)
+        await self.session.execute(text(f"EXPLAIN {bounded}"))
+
+    async def run_page(self, sql: str) -> tuple[list[dict], bool]:
+        bounded = prepare_sql(sql, self.dialect)
+        result = await self.session.execute(text(bounded))
+        rows = result.mappings().fetchmany(MAX_RESULT_ROWS + 1)
+        return [dict(row) for row in rows[:MAX_RESULT_ROWS]], len(
+            rows
+        ) > MAX_RESULT_ROWS
 
     async def run(self, sql):
-        check_query(sql, self.dialect)
-        result = await self.session.execute(text(sql))
-        return [dict(row) for row in result.mappings()]
+        rows, _ = await self.run_page(sql)
+        return rows

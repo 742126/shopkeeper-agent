@@ -66,6 +66,6 @@ async def recall_metric(state: DataAgentState, runtime: Runtime[DataAgentContext
         writer({"type": "progress", "step": step, "status": "success"})
         return {"retrieved_metric_infos": retrieved_metric_infos}
     except Exception as e:
-        logger.error(f"{step} failed: {e}")
+        logger.error("{} failed: {}", step, type(e).__name__)
         writer({"type": "progress", "step": step, "status": "error"})
         raise

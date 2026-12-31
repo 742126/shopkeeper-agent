@@ -58,6 +58,11 @@
         .result-box table { width: 100%; border-collapse: collapse; color: #e2e8f0; font-size: 13px; }
         .result-box th, .result-box td { padding: 6px 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
         .result-box th { color: #22c55e; }
+        .result-box { overflow: auto; max-height: 360px; }
+        .memory { color: #ddd; font-size: 13px; display: flex; gap: 12px; align-items: center; padding: 10px 24px; }
+        .memory span { flex: 1; max-height: 65px; overflow: auto; overflow-wrap:anywhere; }
+        .memory button { background: transparent; border: 1px solid #8484bf; color:#ddd; padding:5px; border-radius:6px; }
+        .input-area input { min-width:0; }
     </style>
 </head>
 <body>
@@ -68,9 +73,14 @@
             <div class="bubble">你好！我是电商问数助手，可以用自然语言查询经营数据。<br>试试问：<br>• 统计华北地区的销售总额<br>• 查询华东地区的GMV<br>• 各个商品类别的订单数量</div>
         </div>
     </div>
+    <div class="memory">
+        <label><input type="checkbox" id="inherit"> 接着问</label>
+        <span id="memoryInfo" aria-live="polite"></span>
+        <button id="reset">清空会话</button>
+    </div>
     <div class="input-area">
-        <input id="queryInput" type="text" placeholder="输入你的问题，例如：统计华北地区的销售总额..."
-               onkeydown="if(event.key==='Enter') sendQuery()">
+        <input id="queryInput" maxlength="500" type="text" placeholder="输入你的问题，例如：统计华北地区的销售总额..."
+               onkeydown="if(!event.isComposing && event.key==='Enter') sendQuery()">
         <button id="sendBtn" onclick="sendQuery()">发送</button>
     </div>
 </div>
@@ -78,98 +88,133 @@
 const chatArea = document.getElementById('chatArea');
 const input = document.getElementById('queryInput');
 const btn = document.getElementById('sendBtn');
+const reset = document.getElementById('reset');
+const followUp = document.getElementById('inherit');
+const info = document.getElementById('memoryInfo');
+let session;
+let summaries = [];
 
-function addMsg(role, content) {
-    const div = document.createElement('div');
-    div.className = 'msg ' + role;
-    div.innerHTML = '<div class="bubble">' + content + '</div>';
-    chatArea.appendChild(div);
+function addMessage(role, text) {
+    const item = document.createElement("div");
+    item.className = "msg " + role;
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = text;
+    item.append(bubble);
+    chatArea.append(item);
     chatArea.scrollTop = chatArea.scrollHeight;
-    return div;
+    return bubble;
 }
 
-function addProgress(text) {
-    const div = document.createElement('div');
-    div.className = 'progress';
-    div.innerHTML = '<span class="spinner"></span>' + text;
-    div.id = 'progressBar';
-    chatArea.appendChild(div);
-    chatArea.scrollTop = chatArea.scrollHeight;
+function setBusy(busy) {
+    btn.disabled = reset.disabled = busy;
+    followUp.disabled = busy || !summaries.length;
+    info.textContent = summaries.length ? summaries.join(" → ") : "成功后可按摘要追问，闲置 30 分钟失效";
 }
 
-function removeProgress() {
-    const pb = document.getElementById('progressBar');
-    if (pb) pb.remove();
+reset.onclick = async () => {
+    setBusy(true);
+    try {
+        if (session) {
+            const response = await fetch("/api/sessions", {
+                method: "DELETE", headers: {"X-Session-Id": session},
+            });
+            if (!response.ok && response.status !== 410) throw new Error();
+        }
+        session = undefined;
+        summaries = [];
+        followUp.checked = false;
+        input.value = "";
+        chatArea.replaceChildren();
+    } catch {
+        addMessage("system", "未能清除记忆，请重新清空。");
+    } finally {
+        setBusy(false);
+    }
+};
+
+async function readResult(response, progress) {
+    if (response.status === 410) {
+        session = undefined;
+        throw new Error("会话已过期，请重新输入完整问题。");
+    }
+    if (!response.ok || !response.body) throw new Error("无法查询，请检查问题或稍后重试。");
+    const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer = "";
+    try {
+        for (;;) {
+            const {done, value} = await reader.read();
+            if (done) throw new Error("连接中断，没有完整结果。");
+            const frames = (buffer + value).split(/\r?\n\r?\n/);
+            buffer = frames.pop();
+            for (const frame of frames) {
+                const raw = frame.split(/\r?\n/).filter(l => l.startsWith("data:"))
+                    .map(l => l.slice(5)).join("\n");
+                if (!raw.trim()) continue;
+                const event = JSON.parse(raw);
+                if (event.type === "progress") progress.textContent = event.step;
+                if (event.type === "error") throw new Error(event.message);
+                if (event.type === "result" && Array.isArray(event.data)) return event;
+            }
+        }
+    } finally {
+        await reader.cancel().catch(() => {});
+    }
+}
+
+function displayRows({data, truncated}) {
+    if (!data.length) return addMessage("assistant", "没有符合条件的记录。");
+    const bubble = addMessage("assistant", truncated ? "已截断，仅展示前 500 行。请缩小范围。" : "查询结果");
+    bubble.classList.add("result-box");
+    const table = document.createElement("table");
+    const keys = Object.keys(data[0]);
+    const heading = table.createTHead().insertRow();
+    for (const name of keys) {
+        const cell = document.createElement("th");
+        cell.textContent = name;
+        heading.append(cell);
+    }
+    const body = table.createTBody();
+    for (const item of data) {
+        const row = body.insertRow();
+        for (const key of keys) row.insertCell().textContent = item[key] ?? "";
+    }
+    bubble.append(table);
 }
 
 async function sendQuery() {
     const query = input.value.trim();
-    if (!query) return;
-    input.value = ''; btn.disabled = true;
-
-    addMsg('user', query);
-    addProgress('正在分析...');
-
+    if (!query || btn.disabled) return;
+    const inherit = followUp.checked;
+    followUp.checked = false;
+    input.value = "";
+    setBusy(true);
+    addMessage("user", (inherit ? "追问　" : "") + query);
+    const progress = addMessage("system", "正在分析…");
     try {
-        const resp = await fetch('/api/query', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ query: query })
+        if (!session) {
+            const res = await fetch("/api/sessions", {method:"POST"});
+            if (!res.ok) throw new Error("会话创建失败。");
+            session = (await res.json()).session_id;
+        }
+        const response = await fetch("/api/query", {
+            method:"POST",
+            headers: {"Content-Type":"application/json", "X-Session-Id": session},
+            body: JSON.stringify({query, follow_up: inherit}),
         });
-        const reader = resp.body.getReader();
-        const decoder = new TextDecoder();
-        let buffer = '';
-        let resultData = null;
-
-        while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            buffer += decoder.decode(value, { stream: true });
-            const lines = buffer.split('\n');
-            buffer = lines.pop() || '';
-            for (const line of lines) {
-                if (!line.startsWith('data:')) continue;
-                const data = JSON.parse(line.slice(5).trim());
-                if (data.type === 'progress') {
-                    const pb = document.getElementById('progressBar');
-                    if (pb) pb.innerHTML = '<span class="spinner"></span>' + data.step + '...';
-                } else if (data.type === 'result') {
-                    resultData = data.data;
-                } else if (data.type === 'error') {
-                    removeProgress();
-                    addMsg('system', '错误: ' + data.message);
-                    btn.disabled = false;
-                    return;
-                }
-            }
-        }
-
-        removeProgress();
-        if (resultData && resultData.length > 0) {
-            const keys = Object.keys(resultData[0]);
-            let html = '<div style="color:#22c55e;margin-bottom:6px;">查询结果</div><table><tr>';
-            keys.forEach(k => html += '<th>' + k + '</th>');
-            html += '</tr>';
-            resultData.forEach(row => {
-                html += '<tr>';
-                keys.forEach(k => html += '<td>' + row[k] + '</td>');
-                html += '</tr>';
-            });
-            html += '</table>';
-            const div = document.createElement('div');
-            div.className = 'msg assistant';
-            div.innerHTML = '<div class="bubble result-box">' + html + '</div>';
-            chatArea.appendChild(div);
-        } else {
-            addMsg('system', '没有查询到结果');
-        }
-    } catch (e) {
-        removeProgress();
-        addMsg('system', '请求失败: ' + e.message);
+        const result = await readResult(response, progress);
+        summaries = result.memory?.summary ?
+            [...(inherit ? summaries : []), result.memory.summary].slice(-3) : [];
+        displayRows(result);
+    } catch (error) {
+        summaries = [];
+        addMessage("system", error instanceof SyntaxError ? "事件解析失败。" : error.message);
+    } finally {
+        progress.parentElement.remove();
+        setBusy(false);
     }
-    btn.disabled = false;
-    chatArea.scrollTop = chatArea.scrollHeight;
 }
+setBusy(false);
 </script>
 </body>
 </html>

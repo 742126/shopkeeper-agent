@@ -21,7 +21,7 @@ async def extract_keywords(state: DataAgentState, runtime: Runtime[DataAgentCont
     writer({"type": "progress", "step": step, "status": "running"})
 
     try:
-        query = state["query"]
+        query = state.get("retrieval_query", state["query"])
 
         # 只保留更可能承载业务含义的词性，减少“的、帮我、一下”这类无检索价值的噪声
         allow_pos = (
@@ -47,9 +47,9 @@ async def extract_keywords(state: DataAgentState, runtime: Runtime[DataAgentCont
         keywords = list(set(keywords + [query]))
 
         writer({"type": "progress", "step": step, "status": "success"})
-        logger.info(f"抽取关键词成功: {keywords}")
+        logger.info("抽取关键词成功，共 {} 项", len(keywords))
         return {"keywords": keywords}
     except Exception as e:
-        logger.error(f"抽取关键词失败: {e}")
+        logger.error("抽取关键词失败: {}", type(e).__name__)
         writer({"type": "progress", "step": step, "status": "error"})
         raise

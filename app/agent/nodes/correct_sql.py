@@ -74,6 +74,6 @@ async def correct_sql(state: DataAgentState, runtime: Runtime[DataAgentContext])
         writer({"type": "progress", "step": step, "status": "success"})
         return {"sql": result, "error": None}
     except Exception as e:
-        logger.error(f"{step} failed: {e}")
+        logger.error("{} failed: {}", step, type(e).__name__)
         writer({"type": "progress", "step": step, "status": "error"})
         raise

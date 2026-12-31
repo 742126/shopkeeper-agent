@@ -59,6 +59,6 @@ async def filter_metric(state: DataAgentState, runtime: Runtime[DataAgentContext
         return {"metric_infos": filtered_metric_infos}
 
     except Exception as e:
-        logger.error(f"{step} failed: {e}")
+        logger.error("{} failed: {}", step, type(e).__name__)
         writer({"type": "progress", "step": step, "status": "error"})
         raise

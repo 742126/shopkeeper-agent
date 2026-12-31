@@ -65,6 +65,6 @@ async def filter_table(state: DataAgentState, runtime: Runtime[DataAgentContext]
         return {"table_infos": filtered_table_infos}
 
     except Exception as e:
-        logger.error(f"{step} failed: {e}")
+        logger.error("{} failed: {}", step, type(e).__name__)
         writer({"type": "progress", "step": step, "status": "error"})
         raise

@@ -153,6 +153,6 @@ async def merge_retrieved_info(
             "metric_infos": metric_infos,
         }
     except Exception as e:
-        logger.error(f"{step} failed: {e}")
+        logger.error("{} failed: {}", step, type(e).__name__)
         writer({"type": "progress", "step": step, "status": "error"})
         raise

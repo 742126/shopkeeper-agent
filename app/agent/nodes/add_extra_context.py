@@ -55,6 +55,6 @@ async def add_extra_context(state: DataAgentState, runtime: Runtime[DataAgentCon
         return {"date_info": date_info, "db_info": db_info}
 
     except Exception as e:
-        logger.error(f"{step} failed: {e}")
+        logger.error("{} failed: {}", step, type(e).__name__)
         writer({"type": "progress", "step": step, "status": "error"})
         raise

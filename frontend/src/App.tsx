@@ -15,7 +15,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Composer } from "./components/Composer";
 import { EmptyState } from "./components/EmptyState";
 import { MessageBubble } from "./components/MessageBubble";
-import { streamQuery } from "./lib/agentApi";
+import { clearSession, createSession, IncompleteStream, QueryHttpError, streamQuery } from "./lib/agentApi";
 import { cn, summarizeResult } from "./lib/format";
 import type { AgentEvent, ChatMessage, StepState } from "./types/agent";
 
@@ -46,10 +46,16 @@ export default function App() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [activeController, setActiveController] = useState<AbortController | null>(null);
+  // Keep the bearer token in this page only. A reload starts a separate session.
+  const session = useRef<string | null>(null);
+  const [memory, setMemory] = useState<string[]>([]);
+  const [followUp, setFollowUp] = useState(false);
+  const [clearing, setClearing] = useState(false);
+  const [clearError, setClearError] = useState("");
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   const isStreaming = Boolean(activeController);
-  const canSubmit = draft.trim().length > 0 && !isStreaming;
+  const canSubmit = draft.trim().length > 0 && !isStreaming && !clearing;
 
   const completedCount = useMemo(
     () => messages.filter((message) => message.role === "assistant" && message.status === "done").length,
@@ -63,13 +69,16 @@ export default function App() {
     });
   }, [messages]);
 
-  const startQuery = async (rawQuery = draft) => {
+  const startQuery = async (rawQuery = draft, inherit = followUp) => {
     const query = rawQuery.trim();
-    if (!query || isStreaming) return;
+    if (!query || isStreaming || clearing || (inherit && !memory.length)) return;
+    setClearError("");
+    setFollowUp(false);
 
     const userMessage: ChatMessage = {
       id: makeId(),
       role: "user",
+      followUp: inherit,
       content: query,
       createdAt: Date.now(),
     };
@@ -90,6 +99,12 @@ export default function App() {
     setMessages((current) => [...current, userMessage, assistantMessage]);
 
     const onEvent = (event: AgentEvent) => {
+      if (event.type === "result") {
+        const summary = event.memory?.summary;
+        setMemory(previous => summary
+          ? [...(inherit ? previous : []), summary].slice(-3)
+          : []);
+      }
       setMessages((current) =>
         current.map((message) => {
           if (message.id !== assistantId) return message;
@@ -108,6 +123,7 @@ export default function App() {
               status: "done",
               content: summarizeResult(event.data),
               result: event.data,
+              truncated: event.truncated,
             };
           }
 
@@ -122,28 +138,27 @@ export default function App() {
     };
 
     try {
-      await streamQuery(query, { signal: controller.signal, onEvent });
-      setMessages((current) =>
-        current.map((message) =>
-          message.id === assistantId && message.status === "streaming"
-            ? { ...message, status: "done", content: "流程已结束，后端未返回查询结果。" }
-            : message,
-        ),
-      );
+      session.current ??= await createSession(controller.signal);
+      await streamQuery(query, {
+        signal: controller.signal, onEvent, sessionId: session.current, followUp: inherit,
+      });
     } catch (error) {
-      const isAbort = error instanceof DOMException && error.name === "AbortError";
-      setMessages((current) =>
-        current.map((message) =>
-          message.id === assistantId
-            ? {
-                ...message,
-                status: isAbort ? "done" : "error",
-                content: isAbort ? "已停止本次查询。" : "无法连接问数接口。",
-                error: isAbort ? undefined : error instanceof Error ? error.message : String(error),
-              }
-            : message,
-        ),
-      );
+      const stopped = controller.signal.aborted;
+      const interrupted = error instanceof IncompleteStream || error instanceof TypeError;
+      if (error instanceof QueryHttpError && error.status === 410) session.current = null;
+      // A disconnected client cannot know whether a successful turn reached storage.
+      setMemory([]);
+      setMessages(current => current.map(message =>
+        message.id === assistantId && message.status === "streaming"
+          ? {
+              ...message,
+              status: stopped ? "cancelled" : interrupted ? "interrupted" : "error",
+              content: stopped ? "已停止接收。后台查询可能仍在执行。"
+                : interrupted ? "连接中断，结果未确认。" : "这次查询没有成功。",
+              error: stopped ? undefined : error instanceof Error ? error.message : "请稍后再试。",
+            }
+          : message,
+      ));
     } finally {
       setActiveController(null);
     }
@@ -153,10 +168,22 @@ export default function App() {
     activeController?.abort();
   };
 
-  const clearConversation = () => {
-    if (isStreaming) return;
-    setMessages([]);
-    setDraft("");
+  const clearConversation = async () => {
+    if (isStreaming || clearing) return;
+    setClearing(true);
+    setClearError("");
+    try {
+      if (session.current) await clearSession(session.current);
+      session.current = null;
+      setMemory([]);
+      setFollowUp(false);
+      setMessages([]);
+      setDraft("");
+    } catch {
+      setClearError("未能清除服务端记忆，请重新清空会话。");
+    } finally {
+      setClearing(false);
+    }
   };
 
   return (
@@ -182,7 +209,7 @@ export default function App() {
             <button
               type="button"
               onClick={clearConversation}
-              disabled={isStreaming}
+              disabled={isStreaming || clearing}
               className="flex h-11 w-full items-center justify-center gap-2 bg-ink text-sm font-semibold text-parchment transition hover:bg-soot disabled:cursor-not-allowed disabled:bg-ink/35"
             >
               <MessageSquarePlus className="h-4 w-4" aria-hidden="true" />
@@ -199,8 +226,8 @@ export default function App() {
                   <button
                     key={example}
                     type="button"
-                    disabled={isStreaming}
-                    onClick={() => startQuery(example)}
+                    disabled={isStreaming || clearing}
+                    onClick={() => startQuery(example, false)}
                     className="w-full border border-ink/10 bg-white/42 px-3 py-3 text-left text-sm leading-5 text-ink/75 transition hover:border-moss/35 hover:bg-white/75 disabled:cursor-not-allowed disabled:opacity-55"
                   >
                     {example}
@@ -244,11 +271,11 @@ export default function App() {
             <button
               type="button"
               onClick={clearConversation}
-              disabled={messages.length === 0 || isStreaming}
+              disabled={messages.length === 0 || isStreaming || clearing}
               className={cn(
                 "grid h-9 w-9 place-items-center rounded-full text-ink/55 transition hover:bg-ink/5 hover:text-ink disabled:cursor-not-allowed disabled:opacity-35",
               )}
-              title="清空"
+              title="清空对话和服务端记忆"
               aria-label="清空"
             >
               <Eraser className="h-4 w-4" aria-hidden="true" />
@@ -257,7 +284,7 @@ export default function App() {
 
           <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
             {messages.length === 0 ? (
-              <EmptyState examples={examples} onUseExample={(example) => setDraft(example)} />
+              <EmptyState examples={examples} onUseExample={(example) => { setFollowUp(false); setDraft(example); }} />
             ) : (
               <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 lg:px-8">
                 {messages.map((message) => (
@@ -267,11 +294,29 @@ export default function App() {
             )}
           </div>
 
-          <div className="border-t border-ink/10 bg-[#efe6d8]/45 px-4 py-2 text-center text-xs text-ink/45">
-            <span className="inline-flex items-center gap-2">
-              <Leaf className="h-3.5 w-3.5 text-moss" aria-hidden="true" />
-              {isStreaming ? "运行中" : "就绪"}
-            </span>
+          <div className="border-t border-ink/10 bg-[#efe6d8]/45 px-4 py-2 text-xs text-ink/70">
+            <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-1" aria-live="polite">
+              <span className="inline-flex items-center gap-1.5">
+                <Leaf className="h-3.5 w-3.5 text-moss" aria-hidden="true" />
+                {isStreaming ? "运行中" : clearing ? "正在清空" : "就绪"}
+              </span>
+              {clearError && <span role="alert" className="text-tomato">{clearError}</span>}
+              {memory.length > 0 ? (
+                <>
+                  <label className="inline-flex cursor-pointer items-center gap-2 font-semibold text-moss">
+                    <input type="checkbox" checked={followUp} disabled={isStreaming || clearing}
+                      onChange={e => setFollowUp(e.target.checked)} className="accent-moss" />
+                    接着问
+                  </label>
+                  <details className="min-w-0 flex-1">
+                    <summary className="cursor-pointer">{followUp ? "本轮会参考" : "本轮独立提问，查看"}最近 {memory.length} 条摘要</summary>
+                    <ol className="mt-1 max-h-24 list-inside list-decimal overflow-auto break-words leading-5">
+                      {memory.map((item, i) => <li key={i}>{item}</li>)}
+                    </ol>
+                  </details>
+                </>
+              ) : <span>独立提问。成功后可按摘要追问，会话闲置 30 分钟失效。</span>}
+            </div>
           </div>
           <Composer
             value={draft}

@@ -34,7 +34,10 @@ export function MessageBubble({ message }: { message: ChatMessage }) {
           )}
         >
           <div className="flex items-start justify-between gap-3">
-            <p className="whitespace-pre-wrap text-[15px] leading-7">{message.content}</p>
+            <p className="whitespace-pre-wrap text-[15px] leading-7">
+              {message.followUp && <strong className="mr-2 text-xs">追问</strong>}
+              {message.content}
+            </p>
             {!isUser && message.status !== "streaming" && (
               <button
                 type="button"
@@ -55,6 +58,9 @@ export function MessageBubble({ message }: { message: ChatMessage }) {
           )}
 
           {!isUser && <StepRail steps={message.steps} />}
+          {message.truncated && (
+            <p className="my-2 text-sm font-medium text-tomato">结果已截断，仅展示前 500 行。请缩小范围或改用分组汇总。</p>
+          )}
           {!isUser && message.result !== undefined && <ResultTable data={message.result} />}
 
           <div

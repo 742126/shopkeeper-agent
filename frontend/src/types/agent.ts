@@ -13,6 +13,8 @@ export type ProgressEvent = {
 export type ResultEvent = {
   type: "result";
   data: unknown;
+  memory?: { summary: string };
+  truncated?: boolean;
 };
 
 export type ErrorEvent = {
@@ -33,7 +35,9 @@ export type ChatMessage = {
   role: "user" | "assistant";
   content: string;
   createdAt: number;
-  status?: "streaming" | "done" | "error";
+  status?: "streaming" | "done" | "error" | "cancelled" | "interrupted";
+  followUp?: boolean;
+  truncated?: boolean;
   steps?: StepState[];
   result?: unknown;
   error?: string;
