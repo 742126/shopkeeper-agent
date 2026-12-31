@@ -9,6 +9,7 @@ from qdrant_client import AsyncQdrantClient, models
 from qdrant_client.models import Distance, PointStruct
 
 from app.clients.embedding_client_manager import embedding_client_manager
+from app.clients.request_embeddings import QueryEncoder
 from app.conf.app_config import app_config
 from app.entities.value_info import ValueInfo
 
@@ -79,7 +80,12 @@ class ValueESRepository:
                 )
 
     async def search(
-        self, keyword: str, score_threshold: float = 0.6, limit: int = 20
+        self,
+        keyword: str,
+        score_threshold: float = 0.6,
+        limit: int = 20,
+        *,
+        embedding_client: QueryEncoder | None = None,
     ) -> list[ValueInfo]:
         """ES 精确匹配加全文检索，或本地向量召回"""
         if self.es:
@@ -99,7 +105,12 @@ class ValueESRepository:
                 ValueInfo(**hit["_source"]) for hit in response.json()["hits"]["hits"]
             ]
 
-        embedding = await embedding_client_manager.client.aembed_query(keyword)
+        encoder = (
+            embedding_client
+            if embedding_client is not None
+            else embedding_client_manager.client
+        )
+        embedding = await encoder.aembed_query(keyword)
         result = await self.client.query_points(
             collection_name=self.collection_name,
             query=embedding,

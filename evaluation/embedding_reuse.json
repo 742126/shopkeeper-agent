@@ -1,0 +1,219 @@
+{
+  "scope": "local Qdrant, no chat expansion, no SQL generation",
+  "questions": 30,
+  "calls_before": 465,
+  "calls_after": 155,
+  "same_sets": 30,
+  "records": [
+    {
+      "id": "M01",
+      "calls_before": 12,
+      "calls_after": 4,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "M02",
+      "calls_before": 18,
+      "calls_after": 6,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "M03",
+      "calls_before": 9,
+      "calls_after": 3,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "M04",
+      "calls_before": 18,
+      "calls_after": 6,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "M05",
+      "calls_before": 12,
+      "calls_after": 4,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "F01",
+      "calls_before": 9,
+      "calls_after": 3,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "F02",
+      "calls_before": 12,
+      "calls_after": 4,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "F03",
+      "calls_before": 21,
+      "calls_after": 7,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "F04",
+      "calls_before": 12,
+      "calls_after": 4,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "F05",
+      "calls_before": 18,
+      "calls_after": 6,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "G01",
+      "calls_before": 15,
+      "calls_after": 5,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "G02",
+      "calls_before": 21,
+      "calls_after": 7,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "G03",
+      "calls_before": 12,
+      "calls_after": 4,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "G04",
+      "calls_before": 18,
+      "calls_after": 6,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "G05",
+      "calls_before": 18,
+      "calls_after": 6,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "X01",
+      "calls_before": 15,
+      "calls_after": 5,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "X02",
+      "calls_before": 24,
+      "calls_after": 8,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "X03",
+      "calls_before": 15,
+      "calls_after": 5,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "X04",
+      "calls_before": 15,
+      "calls_after": 5,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "X05",
+      "calls_before": 18,
+      "calls_after": 6,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "T01",
+      "calls_before": 9,
+      "calls_after": 3,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "T02",
+      "calls_before": 15,
+      "calls_after": 5,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "T03",
+      "calls_before": 12,
+      "calls_after": 4,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "T04",
+      "calls_before": 9,
+      "calls_after": 3,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "T05",
+      "calls_before": 9,
+      "calls_after": 3,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "H01",
+      "calls_before": 15,
+      "calls_after": 5,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "H02",
+      "calls_before": 15,
+      "calls_after": 5,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "H03",
+      "calls_before": 24,
+      "calls_after": 8,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "H04",
+      "calls_before": 27,
+      "calls_after": 9,
+      "same_sets": true,
+      "once_per_term": true
+    },
+    {
+      "id": "H05",
+      "calls_before": 18,
+      "calls_after": 6,
+      "same_sets": true,
+      "once_per_term": true
+    }
+  ]
+}

@@ -52,7 +52,7 @@ async def recall_value(state: DataAgentState, runtime: Runtime[DataAgentContext]
         value_infos_map: dict[str, ValueInfo] = {}
         for keyword in keywords:
             current_value_infos: list[ValueInfo] = await value_es_repository.search(
-                keyword
+                keyword, embedding_client=runtime.context["embedding_client"]
             )
             for current_value_info in current_value_infos:
                 if current_value_info.id not in value_infos_map:

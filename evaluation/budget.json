@@ -1,0 +1,4722 @@
+{
+  "mode": "retrieval_no_llm_matched_columns",
+  "questions": 30,
+  "budgets": {
+    "6": {
+      "fields_only": {
+        "all_fields_found": 12,
+        "mean_candidates": 5.8,
+        "micro_recall": 0.6617,
+        "micro_precision": 0.5057,
+        "miss_ids": [
+          "M05",
+          "F01",
+          "F04",
+          "F05",
+          "G02",
+          "X01",
+          "X02",
+          "X03",
+          "X04",
+          "X05",
+          "T02",
+          "T03",
+          "T04",
+          "H01",
+          "H02",
+          "H03",
+          "H04",
+          "H05"
+        ]
+      },
+      "three_routes": {
+        "all_fields_found": 16,
+        "mean_candidates": 5.8,
+        "micro_recall": 0.7895,
+        "micro_precision": 0.6034,
+        "miss_ids": [
+          "M05",
+          "F01",
+          "F04",
+          "X01",
+          "X02",
+          "X03",
+          "X04",
+          "X05",
+          "T02",
+          "T03",
+          "T04",
+          "H01",
+          "H03",
+          "H05"
+        ]
+      },
+      "groups": {
+        "challenge": {
+          "n": 5,
+          "fields_only": 0,
+          "three_routes": 2
+        },
+        "cross": {
+          "n": 5,
+          "fields_only": 0,
+          "three_routes": 0
+        },
+        "filters": {
+          "n": 5,
+          "fields_only": 2,
+          "three_routes": 3
+        },
+        "grouping": {
+          "n": 5,
+          "fields_only": 4,
+          "three_routes": 5
+        },
+        "metrics": {
+          "n": 5,
+          "fields_only": 4,
+          "three_routes": 4
+        },
+        "time": {
+          "n": 5,
+          "fields_only": 2,
+          "three_routes": 2
+        }
+      },
+      "both_at_cap": 29,
+      "insufficient_slots": [
+        "F01",
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "X05",
+        "H01",
+        "H03",
+        "H05"
+      ],
+      "gained": [
+        "F05",
+        "G02",
+        "H02",
+        "H04"
+      ],
+      "lost": []
+    },
+    "8": {
+      "fields_only": {
+        "all_fields_found": 17,
+        "mean_candidates": 7.5,
+        "micro_recall": 0.7669,
+        "micro_precision": 0.4533,
+        "miss_ids": [
+          "F01",
+          "F05",
+          "G02",
+          "X02",
+          "X03",
+          "X04",
+          "X05",
+          "T02",
+          "T04",
+          "H02",
+          "H03",
+          "H04",
+          "H05"
+        ]
+      },
+      "three_routes": {
+        "all_fields_found": 25,
+        "mean_candidates": 7.5,
+        "micro_recall": 0.9023,
+        "micro_precision": 0.5333,
+        "miss_ids": [
+          "F01",
+          "X02",
+          "X04",
+          "T04",
+          "H05"
+        ]
+      },
+      "groups": {
+        "challenge": {
+          "n": 5,
+          "fields_only": 1,
+          "three_routes": 4
+        },
+        "cross": {
+          "n": 5,
+          "fields_only": 1,
+          "three_routes": 3
+        },
+        "filters": {
+          "n": 5,
+          "fields_only": 3,
+          "three_routes": 4
+        },
+        "grouping": {
+          "n": 5,
+          "fields_only": 4,
+          "three_routes": 5
+        },
+        "metrics": {
+          "n": 5,
+          "fields_only": 5,
+          "three_routes": 5
+        },
+        "time": {
+          "n": 5,
+          "fields_only": 3,
+          "three_routes": 4
+        }
+      },
+      "both_at_cap": 22,
+      "insufficient_slots": [
+        "F01",
+        "H05"
+      ],
+      "gained": [
+        "F05",
+        "G02",
+        "X03",
+        "X05",
+        "T02",
+        "H02",
+        "H03",
+        "H04"
+      ],
+      "lost": []
+    },
+    "10": {
+      "fields_only": {
+        "all_fields_found": 17,
+        "mean_candidates": 8.7,
+        "micro_recall": 0.7895,
+        "micro_precision": 0.4023,
+        "miss_ids": [
+          "F01",
+          "F05",
+          "G02",
+          "X02",
+          "X03",
+          "X04",
+          "X05",
+          "T02",
+          "T04",
+          "H02",
+          "H03",
+          "H04",
+          "H05"
+        ]
+      },
+      "three_routes": {
+        "all_fields_found": 25,
+        "mean_candidates": 8.7,
+        "micro_recall": 0.9098,
+        "micro_precision": 0.4636,
+        "miss_ids": [
+          "F01",
+          "X02",
+          "X04",
+          "T04",
+          "H05"
+        ]
+      },
+      "groups": {
+        "challenge": {
+          "n": 5,
+          "fields_only": 1,
+          "three_routes": 4
+        },
+        "cross": {
+          "n": 5,
+          "fields_only": 1,
+          "three_routes": 3
+        },
+        "filters": {
+          "n": 5,
+          "fields_only": 3,
+          "three_routes": 4
+        },
+        "grouping": {
+          "n": 5,
+          "fields_only": 4,
+          "three_routes": 5
+        },
+        "metrics": {
+          "n": 5,
+          "fields_only": 5,
+          "three_routes": 5
+        },
+        "time": {
+          "n": 5,
+          "fields_only": 3,
+          "three_routes": 4
+        }
+      },
+      "both_at_cap": 15,
+      "insufficient_slots": [
+        "F01",
+        "H05"
+      ],
+      "gained": [
+        "F05",
+        "G02",
+        "X03",
+        "X05",
+        "T02",
+        "H02",
+        "H03",
+        "H04"
+      ],
+      "lost": []
+    }
+  },
+  "records": {
+    "M01": {
+      "question": "所有订单的成交总额是多少元？",
+      "required": [
+        "fact_order.order_amount"
+      ],
+      "pool": {
+        "fields_only": {
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "fact_order.order_quantity": 0.666358,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "fact_order.order_quantity": 0.666358,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 7,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 7,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 7,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 7,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "M02": {
+      "question": "每笔订单平均多少钱？结果保留两位小数。",
+      "required": [
+        "fact_order.order_amount"
+      ],
+      "pool": {
+        "fields_only": {
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "fact_order.order_quantity": 0.666358,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "fact_order.order_quantity": 0.666358,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 7,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 7,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 7,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 7,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "M03": {
+      "question": "一共收到了多少笔订单？",
+      "required": [
+        "fact_order.order_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "fact_order.order_quantity": 0.666358,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "fact_order.order_quantity": 0.666358,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 7,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 7,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 7,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 7,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "M04": {
+      "question": "下过单的客户有多少人？重复购买只算一次。",
+      "required": [
+        "fact_order.customer_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_customer.customer_name": 0.866714,
+          "dim_customer.customer_id": 0.794624,
+          "fact_order.customer_id": 0.794624,
+          "fact_order.order_quantity": 0.781029,
+          "fact_order.date_id": 0.655746,
+          "fact_order.order_amount": 0.629862,
+          "fact_order.order_id": 0.619506,
+          "dim_customer.member_level": 0.617099,
+          "dim_customer.gender": 0.613523,
+          "dim_product.brand": 0.607385,
+          "dim_product.product_name": 0.603531,
+          "dim_product.product_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_customer.customer_name": 0.866714,
+          "dim_customer.customer_id": 0.794624,
+          "fact_order.customer_id": 0.794624,
+          "fact_order.order_quantity": 0.781029,
+          "fact_order.order_amount": 0.679685,
+          "fact_order.date_id": 0.655746,
+          "fact_order.order_id": 0.619506,
+          "dim_customer.member_level": 0.617099,
+          "dim_customer.gender": 0.613523,
+          "dim_product.brand": 0.607385,
+          "dim_product.product_name": 0.603531,
+          "dim_product.product_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_quantity"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_quantity"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 10,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_customer.gender",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 10,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_customer.gender",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "M05": {
+      "question": "所有商品合计卖出多少件？",
+      "required": [
+        "fact_order.order_quantity"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_product.product_name": 0.809635,
+          "dim_product.category": 0.760056,
+          "dim_product.product_id": 0.726268,
+          "fact_order.product_id": 0.726268,
+          "fact_order.order_amount": 0.656564,
+          "dim_product.brand": 0.656282,
+          "fact_order.order_quantity": 0.634648,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_product.product_name": 0.809635,
+          "dim_product.category": 0.760056,
+          "dim_product.product_id": 0.726268,
+          "fact_order.product_id": 0.726268,
+          "fact_order.order_amount": 0.656564,
+          "dim_product.brand": 0.656282,
+          "fact_order.order_quantity": 0.634648,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 0,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.order_amount",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "fact_order.order_quantity"
+          ]
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 0,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.order_amount",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "fact_order.order_quantity"
+          ]
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.order_amount",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.order_amount",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 10,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 10,
+          "hits": 1,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "F01": {
+      "question": "华南的 GMV 是多少？",
+      "required": [
+        "dim_region.region_id",
+        "dim_region.region_name",
+        "fact_order.order_amount",
+        "fact_order.region_id"
+      ],
+      "pool": {
+        "fields_only": {},
+        "three_routes": {
+          "dim_region.region_name": 1.0,
+          "fact_order.order_amount": 1.0,
+          "dim_region.region_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 0,
+          "hits": 0,
+          "complete": false,
+          "selected": [],
+          "never_recalled": [
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.order_amount",
+            "fact_order.region_id"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 0,
+          "hits": 0,
+          "complete": false,
+          "selected": [],
+          "never_recalled": [],
+          "dropped": [
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.order_amount",
+            "fact_order.region_id"
+          ]
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 0,
+          "hits": 0,
+          "complete": false,
+          "selected": [],
+          "never_recalled": [
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.order_amount",
+            "fact_order.region_id"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 0,
+          "hits": 0,
+          "complete": false,
+          "selected": [],
+          "never_recalled": [],
+          "dropped": [
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.order_amount",
+            "fact_order.region_id"
+          ]
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 0,
+          "hits": 0,
+          "complete": false,
+          "selected": [],
+          "never_recalled": [
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.order_amount",
+            "fact_order.region_id"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 0,
+          "hits": 0,
+          "complete": false,
+          "selected": [],
+          "never_recalled": [],
+          "dropped": [
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.order_amount",
+            "fact_order.region_id"
+          ]
+        }
+      }
+    },
+    "F02": {
+      "question": "苹果品牌的商品一共卖了多少件？",
+      "required": [
+        "dim_product.brand",
+        "dim_product.product_id",
+        "fact_order.order_quantity",
+        "fact_order.product_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_product.brand": 1.0,
+          "dim_product.product_name": 0.809635,
+          "dim_product.category": 0.760056,
+          "dim_product.product_id": 0.726268,
+          "fact_order.product_id": 0.726268,
+          "fact_order.order_quantity": 0.601653,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_product.brand": 1.0,
+          "dim_product.product_name": 0.809635,
+          "dim_product.category": 0.760056,
+          "dim_product.product_id": 0.726268,
+          "fact_order.product_id": 0.726268,
+          "fact_order.order_quantity": 0.601653,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 10,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 10,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "F03": {
+      "question": "铂金会员的平均订单金额是多少？保留到分。",
+      "required": [
+        "dim_customer.customer_id",
+        "dim_customer.member_level",
+        "fact_order.customer_id",
+        "fact_order.order_amount"
+      ],
+      "pool": {
+        "fields_only": {
+          "fact_order.order_amount": 0.879322,
+          "dim_customer.member_level": 0.827634,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "fact_order.order_quantity": 0.666358,
+          "dim_customer.customer_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_customer.member_level": 1.0,
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "fact_order.order_quantity": 0.666358,
+          "dim_customer.customer_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 9,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 9,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "F04": {
+      "question": "客户黄秀英总共下过几单？",
+      "required": [
+        "dim_customer.customer_id",
+        "dim_customer.customer_name",
+        "fact_order.customer_id",
+        "fact_order.order_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_customer.customer_name": 0.866714,
+          "dim_customer.customer_id": 0.794624,
+          "fact_order.customer_id": 0.794624,
+          "fact_order.order_amount": 0.629862,
+          "dim_customer.member_level": 0.617099,
+          "dim_customer.gender": 0.613523,
+          "fact_order.date_id": 0.601475,
+          "fact_order.order_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_customer.customer_name": 0.866714,
+          "dim_customer.customer_id": 0.794624,
+          "fact_order.customer_id": 0.794624,
+          "fact_order.order_amount": 0.629862,
+          "dim_customer.member_level": 0.617099,
+          "dim_customer.gender": 0.613523,
+          "fact_order.date_id": 0.601475,
+          "fact_order.order_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 3,
+          "complete": false,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_customer.gender",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.order_amount"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "fact_order.order_id"
+          ]
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 3,
+          "complete": false,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_customer.gender",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.order_amount"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "fact_order.order_id"
+          ]
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_customer.gender",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_customer.gender",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 10,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_customer.gender",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 10,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_customer.gender",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "F05": {
+      "question": "iPhone 15 Pro Max 的累计销售额是多少？",
+      "required": [
+        "dim_product.product_id",
+        "dim_product.product_name",
+        "fact_order.order_amount",
+        "fact_order.product_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "fact_order.order_amount": 1.0,
+          "fact_order.order_quantity": 0.812839,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "fact_order.order_amount": 1.0,
+          "fact_order.order_quantity": 0.812839,
+          "dim_product.brand": 0.796841,
+          "dim_product.product_name": 0.7556,
+          "dim_product.product_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 2,
+          "complete": false,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [
+            "dim_product.product_id",
+            "dim_product.product_name"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.order_amount",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 7,
+          "hits": 2,
+          "complete": false,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [
+            "dim_product.product_id",
+            "dim_product.product_name"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 7,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.order_amount",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 7,
+          "hits": 2,
+          "complete": false,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [
+            "dim_product.product_id",
+            "dim_product.product_name"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 7,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.order_amount",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "G01": {
+      "question": "按大区列出各自的订单总额。",
+      "required": [
+        "dim_region.region_id",
+        "dim_region.region_name",
+        "fact_order.order_amount",
+        "fact_order.region_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_region.region_name": 1.0,
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "fact_order.order_quantity": 0.666358,
+          "dim_region.province": 0.640971,
+          "dim_region.region_id": 0.609492,
+          "fact_order.region_id": 0.609492,
+          "dim_product.category": 0.607203,
+          "dim_product.product_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null
+        },
+        "three_routes": {
+          "dim_region.region_name": 1.0,
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "fact_order.order_quantity": 0.666358,
+          "dim_region.province": 0.640971,
+          "dim_product.brand": 0.621874,
+          "dim_region.region_id": 0.609492,
+          "fact_order.region_id": 0.609492,
+          "dim_product.category": 0.607203,
+          "dim_product.product_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_region.province",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_region.province",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 10,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.product_id",
+            "dim_region.province",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 10,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.product_id",
+            "dim_region.province",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "G02": {
+      "question": "不同商品品类的 AOV 分别是多少？保留两位小数。",
+      "required": [
+        "dim_product.category",
+        "dim_product.product_id",
+        "fact_order.order_amount",
+        "fact_order.product_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_product.category": 1.0,
+          "dim_product.product_name": 0.809635,
+          "dim_product.product_id": 0.726268,
+          "fact_order.product_id": 0.726268,
+          "dim_product.brand": 0.703152,
+          "fact_order.order_quantity": 0.658242,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_product.category": 1.0,
+          "fact_order.order_amount": 1.0,
+          "dim_product.product_name": 0.809635,
+          "dim_product.product_id": 0.726268,
+          "fact_order.product_id": 0.726268,
+          "dim_product.brand": 0.703152,
+          "fact_order.order_quantity": 0.658242,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 3,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [
+            "fact_order.order_amount"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.order_amount",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 3,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [
+            "fact_order.order_amount"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.order_amount",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 10,
+          "hits": 3,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [
+            "fact_order.order_amount"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 10,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "G03": {
+      "question": "各个会员等级分别贡献了多少笔订单？",
+      "required": [
+        "dim_customer.customer_id",
+        "dim_customer.member_level",
+        "fact_order.customer_id",
+        "fact_order.order_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "fact_order.order_amount": 0.879322,
+          "dim_customer.member_level": 0.827634,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "fact_order.order_quantity": 0.666358,
+          "dim_customer.customer_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "fact_order.order_amount": 0.879322,
+          "dim_customer.member_level": 0.827634,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "fact_order.order_quantity": 0.666358,
+          "dim_customer.customer_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 9,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 9,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "G04": {
+      "question": "按品牌统计售出的商品件数。",
+      "required": [
+        "dim_product.brand",
+        "dim_product.product_id",
+        "fact_order.order_quantity",
+        "fact_order.product_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_product.brand": 1.0,
+          "fact_order.order_quantity": 1.0,
+          "dim_product.product_name": 0.809635,
+          "dim_product.category": 0.760056,
+          "fact_order.order_amount": 0.732147,
+          "dim_product.product_id": 0.726268,
+          "fact_order.product_id": 0.726268,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_product.brand": 1.0,
+          "fact_order.order_quantity": 1.0,
+          "dim_product.product_name": 0.809635,
+          "dim_product.category": 0.760056,
+          "fact_order.order_amount": 0.732147,
+          "dim_product.product_id": 0.726268,
+          "fact_order.product_id": 0.726268,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.order_amount",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.order_amount",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 10,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 10,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "G05": {
+      "question": "按省份统计去重后的下单客户数。",
+      "required": [
+        "dim_region.province",
+        "dim_region.region_id",
+        "fact_order.customer_id",
+        "fact_order.region_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_region.province": 1.0,
+          "fact_order.date_id": 0.875477,
+          "dim_customer.customer_name": 0.866714,
+          "dim_customer.customer_id": 0.794624,
+          "fact_order.customer_id": 0.794624,
+          "dim_region.region_name": 0.677482,
+          "fact_order.order_id": 0.652356,
+          "fact_order.order_amount": 0.645036,
+          "fact_order.order_quantity": 0.623188,
+          "dim_date.year": 0.621629,
+          "dim_date.month": 0.619877,
+          "dim_customer.member_level": 0.617099,
+          "dim_customer.gender": 0.613523,
+          "dim_region.country": 0.603827,
+          "dim_date.date_id": null,
+          "dim_region.region_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_region.province": 1.0,
+          "fact_order.date_id": 0.875477,
+          "dim_customer.customer_name": 0.866714,
+          "dim_customer.customer_id": 0.794624,
+          "fact_order.customer_id": 0.794624,
+          "dim_region.region_name": 0.677482,
+          "fact_order.order_id": 0.652356,
+          "fact_order.order_amount": 0.645036,
+          "fact_order.order_quantity": 0.623188,
+          "dim_date.year": 0.621629,
+          "dim_date.month": 0.619877,
+          "dim_customer.member_level": 0.617099,
+          "dim_customer.gender": 0.613523,
+          "dim_region.country": 0.603827,
+          "dim_date.date_id": null,
+          "dim_region.region_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_region.province",
+            "dim_region.region_id",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_region.province",
+            "dim_region.region_id",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_region.province",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_region.province",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 10,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_region.province",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 10,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_region.province",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "X01": {
+      "question": "华东地区各品类的成交总额分别是多少？",
+      "required": [
+        "dim_product.category",
+        "dim_product.product_id",
+        "dim_region.region_id",
+        "dim_region.region_name",
+        "fact_order.order_amount",
+        "fact_order.product_id",
+        "fact_order.region_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_product.category": 1.0,
+          "dim_region.region_name": 0.710967,
+          "dim_product.brand": 0.703152,
+          "fact_order.order_amount": 0.695954,
+          "dim_product.product_name": 0.67734,
+          "dim_product.product_id": 0.618934,
+          "fact_order.product_id": 0.618934,
+          "dim_region.province": 0.605815,
+          "dim_region.region_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_product.category": 1.0,
+          "dim_region.region_name": 0.889162,
+          "fact_order.order_amount": 0.832274,
+          "dim_product.brand": 0.703152,
+          "dim_product.product_name": 0.67734,
+          "dim_region.province": 0.636132,
+          "dim_product.product_id": 0.618934,
+          "fact_order.product_id": 0.618934,
+          "dim_region.region_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 6,
+          "complete": false,
+          "selected": [
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "fact_order.order_amount"
+          ]
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 6,
+          "complete": false,
+          "selected": [
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "fact_order.order_amount"
+          ]
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 7,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.order_amount",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 7,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.order_amount",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 10,
+          "hits": 7,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "dim_region.province",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.order_amount",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 10,
+          "hits": 7,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "dim_region.province",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.order_amount",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "X02": {
+      "question": "黄金会员购买苹果品牌商品的订单共有多少笔？",
+      "required": [
+        "dim_customer.customer_id",
+        "dim_customer.member_level",
+        "dim_product.brand",
+        "dim_product.product_id",
+        "fact_order.customer_id",
+        "fact_order.order_id",
+        "fact_order.product_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_product.brand": 1.0,
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "dim_product.product_name": 0.809635,
+          "fact_order.order_quantity": 0.781029,
+          "dim_product.category": 0.760056,
+          "dim_product.product_id": 0.726268,
+          "fact_order.product_id": 0.726268,
+          "fact_order.date_id": 0.695794,
+          "dim_customer.member_level": 0.670104,
+          "dim_customer.customer_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_product.brand": 1.0,
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "dim_product.product_name": 0.809635,
+          "fact_order.order_quantity": 0.781029,
+          "dim_product.category": 0.760056,
+          "dim_customer.member_level": 0.746331,
+          "dim_product.product_id": 0.726268,
+          "fact_order.product_id": 0.726268,
+          "fact_order.date_id": 0.695794,
+          "dim_customer.customer_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id"
+          ]
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id"
+          ]
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id"
+          ]
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id"
+          ]
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 10,
+          "hits": 5,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level"
+          ]
+        },
+        "three_routes": {
+          "candidates": 10,
+          "hits": 5,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level"
+          ]
+        }
+      }
+    },
+    "X03": {
+      "question": "买过手机的客户按大区去重后，各有多少人？",
+      "required": [
+        "dim_product.category",
+        "dim_product.product_id",
+        "dim_region.region_id",
+        "dim_region.region_name",
+        "fact_order.customer_id",
+        "fact_order.product_id",
+        "fact_order.region_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_region.region_name": 1.0,
+          "dim_customer.customer_name": 0.866714,
+          "dim_customer.customer_id": 0.794624,
+          "fact_order.customer_id": 0.794624,
+          "fact_order.order_amount": 0.629862,
+          "dim_customer.member_level": 0.617099,
+          "dim_customer.gender": 0.613523,
+          "dim_region.region_id": 0.609492,
+          "fact_order.region_id": 0.609492,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.product_id": null
+        },
+        "three_routes": {
+          "dim_product.category": 1.0,
+          "dim_region.region_name": 1.0,
+          "dim_customer.customer_name": 0.866714,
+          "dim_customer.customer_id": 0.794624,
+          "fact_order.customer_id": 0.794624,
+          "fact_order.order_amount": 0.629862,
+          "dim_product.brand": 0.621874,
+          "dim_customer.member_level": 0.617099,
+          "dim_customer.gender": 0.613523,
+          "dim_region.region_id": 0.609492,
+          "fact_order.region_id": 0.609492,
+          "dim_product.product_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.product_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": false,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [
+            "dim_product.category",
+            "dim_product.product_id"
+          ],
+          "dropped": [
+            "fact_order.product_id"
+          ]
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 6,
+          "complete": false,
+          "selected": [
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "fact_order.customer_id"
+          ]
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": false,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_customer.member_level",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.order_amount",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [
+            "dim_product.category",
+            "dim_product.product_id"
+          ],
+          "dropped": [
+            "fact_order.product_id"
+          ]
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 7,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 10,
+          "hits": 4,
+          "complete": false,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_customer.gender",
+            "dim_customer.member_level",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [
+            "dim_product.category",
+            "dim_product.product_id"
+          ],
+          "dropped": [
+            "fact_order.product_id"
+          ]
+        },
+        "three_routes": {
+          "candidates": 10,
+          "hits": 7,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.order_amount",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "X04": {
+      "question": "黄金会员的订单按品牌统计，每个品牌卖了多少件？",
+      "required": [
+        "dim_customer.customer_id",
+        "dim_customer.member_level",
+        "dim_product.brand",
+        "dim_product.product_id",
+        "fact_order.customer_id",
+        "fact_order.order_quantity",
+        "fact_order.product_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_product.brand": 1.0,
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "dim_product.category": 0.703152,
+          "fact_order.date_id": 0.695794,
+          "dim_product.product_name": 0.678505,
+          "dim_customer.member_level": 0.670104,
+          "fact_order.order_quantity": 0.666358,
+          "dim_product.product_id": 0.605745,
+          "dim_customer.customer_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_product.brand": 1.0,
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "dim_customer.member_level": 0.746331,
+          "dim_product.category": 0.703152,
+          "fact_order.date_id": 0.695794,
+          "dim_product.product_name": 0.678505,
+          "fact_order.order_quantity": 0.666358,
+          "dim_product.product_id": 0.605745,
+          "dim_customer.customer_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 3,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.order_quantity"
+          ]
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 3,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.order_quantity"
+          ]
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 3,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.order_quantity"
+          ]
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 6,
+          "complete": false,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "dim_product.brand",
+            "dim_product.product_id",
+            "fact_order.customer_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "fact_order.order_quantity"
+          ]
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 10,
+          "hits": 5,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level"
+          ]
+        },
+        "three_routes": {
+          "candidates": 10,
+          "hits": 6,
+          "complete": false,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "fact_order.order_quantity"
+          ]
+        }
+      }
+    },
+    "X05": {
+      "question": "华东各会员等级的平均每单金额，精确到分。",
+      "required": [
+        "dim_customer.customer_id",
+        "dim_customer.member_level",
+        "dim_region.region_id",
+        "dim_region.region_name",
+        "fact_order.customer_id",
+        "fact_order.order_amount",
+        "fact_order.region_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_customer.member_level": 0.827634,
+          "fact_order.order_amount": 0.766045,
+          "dim_customer.customer_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_region.region_name": 1.0,
+          "dim_customer.member_level": 0.827634,
+          "fact_order.order_amount": 0.766045,
+          "dim_product.brand": 0.691924,
+          "dim_region.province": 0.607394,
+          "dim_customer.customer_id": null,
+          "dim_product.product_id": null,
+          "dim_region.region_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": false,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id"
+          ],
+          "never_recalled": [
+            "dim_region.region_id",
+            "dim_region.region_name"
+          ],
+          "dropped": [
+            "fact_order.region_id"
+          ]
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 6,
+          "complete": false,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "fact_order.order_amount"
+          ]
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 5,
+          "complete": false,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [
+            "dim_region.region_id",
+            "dim_region.region_name"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 7,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "dim_region.province",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.order_amount",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 5,
+          "complete": false,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [
+            "dim_region.region_id",
+            "dim_region.region_name"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 7,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "dim_region.province",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.order_amount",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "T01": {
+      "question": "2025 年 1 月的订单总金额是多少？",
+      "required": [
+        "fact_order.date_id",
+        "fact_order.order_amount"
+      ],
+      "pool": {
+        "fields_only": {
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "fact_order.order_quantity": 0.666358,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "fact_order.order_quantity": 0.666358,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 2,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 2,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 7,
+          "hits": 2,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 7,
+          "hits": 2,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 7,
+          "hits": 2,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 7,
+          "hits": 2,
+          "complete": true,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "T02": {
+      "question": "2025 年 2 月，手机品类平均每单多少元？四舍五入到分。",
+      "required": [
+        "dim_product.category",
+        "dim_product.product_id",
+        "fact_order.date_id",
+        "fact_order.order_amount",
+        "fact_order.product_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_product.category": 1.0,
+          "dim_product.brand": 0.703152,
+          "dim_product.product_name": 0.67734,
+          "dim_product.product_id": 0.618934,
+          "fact_order.product_id": 0.618934,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_product.category": 1.0,
+          "fact_order.order_amount": 0.711883,
+          "dim_product.brand": 0.703152,
+          "dim_product.product_name": 0.67734,
+          "dim_product.product_id": 0.618934,
+          "fact_order.product_id": 0.618934,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 3,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [
+            "fact_order.order_amount"
+          ],
+          "dropped": [
+            "fact_order.date_id"
+          ]
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.order_amount",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "fact_order.date_id"
+          ]
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 4,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [
+            "fact_order.order_amount"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 5,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 9,
+          "hits": 4,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_id",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [
+            "fact_order.order_amount"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 9,
+          "hits": 5,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "T03": {
+      "question": "本月华东地区的成交总额是多少？",
+      "required": [
+        "dim_region.region_id",
+        "dim_region.region_name",
+        "fact_order.date_id",
+        "fact_order.order_amount",
+        "fact_order.region_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_region.region_name": 0.710967,
+          "fact_order.order_amount": 0.695954,
+          "dim_region.province": 0.605815,
+          "dim_region.region_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_region.region_name": 0.889162,
+          "fact_order.order_amount": 0.832274,
+          "dim_region.province": 0.636132,
+          "dim_region.region_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": false,
+          "selected": [
+            "dim_region.province",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.order_amount",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "fact_order.date_id"
+          ]
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": false,
+          "selected": [
+            "dim_region.province",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.order_amount",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "fact_order.date_id"
+          ]
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 5,
+          "complete": true,
+          "selected": [
+            "dim_region.province",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 5,
+          "complete": true,
+          "selected": [
+            "dim_region.province",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 9,
+          "hits": 5,
+          "complete": true,
+          "selected": [
+            "dim_region.province",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 9,
+          "hits": 5,
+          "complete": true,
+          "selected": [
+            "dim_region.province",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "T04": {
+      "question": "含最新下单日的最近七天，总共卖了多少件商品？",
+      "required": [
+        "fact_order.date_id",
+        "fact_order.order_quantity"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_product.product_name": 0.809635,
+          "fact_order.date_id": 0.799748,
+          "dim_product.category": 0.760056,
+          "dim_date.day": 0.735096,
+          "dim_product.product_id": 0.726268,
+          "fact_order.product_id": 0.726268,
+          "dim_date.date_id": 0.6702,
+          "dim_product.brand": 0.656282,
+          "fact_order.customer_id": null,
+          "fact_order.order_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_product.product_name": 0.809635,
+          "fact_order.date_id": 0.799748,
+          "dim_product.category": 0.760056,
+          "dim_date.day": 0.735096,
+          "dim_product.product_id": 0.726268,
+          "fact_order.product_id": 0.726268,
+          "dim_date.date_id": 0.6702,
+          "fact_order.order_amount": 0.661041,
+          "dim_product.brand": 0.656282,
+          "fact_order.customer_id": null,
+          "fact_order.order_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 1,
+          "complete": false,
+          "selected": [
+            "dim_date.date_id",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.date_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [
+            "fact_order.order_quantity"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 1,
+          "complete": false,
+          "selected": [
+            "dim_date.date_id",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.date_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [
+            "fact_order.order_quantity"
+          ],
+          "dropped": []
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 1,
+          "complete": false,
+          "selected": [
+            "dim_date.date_id",
+            "dim_date.day",
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.date_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [
+            "fact_order.order_quantity"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 1,
+          "complete": false,
+          "selected": [
+            "dim_date.date_id",
+            "dim_date.day",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [
+            "fact_order.order_quantity"
+          ],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 10,
+          "hits": 1,
+          "complete": false,
+          "selected": [
+            "dim_date.date_id",
+            "dim_date.day",
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [
+            "fact_order.order_quantity"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 10,
+          "hits": 1,
+          "complete": false,
+          "selected": [
+            "dim_date.date_id",
+            "dim_date.day",
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [
+            "fact_order.order_quantity"
+          ],
+          "dropped": []
+        }
+      }
+    },
+    "T05": {
+      "question": "2025 年 1 月 31 日至 2 月 2 日（含首尾），各大区有多少笔订单？",
+      "required": [
+        "dim_region.region_id",
+        "dim_region.region_name",
+        "fact_order.date_id",
+        "fact_order.order_id",
+        "fact_order.region_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_region.region_name": 1.0,
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "fact_order.order_quantity": 0.666358,
+          "dim_region.region_id": 0.609492,
+          "fact_order.region_id": 0.609492,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null
+        },
+        "three_routes": {
+          "dim_region.region_name": 1.0,
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "fact_order.order_quantity": 0.666358,
+          "dim_product.brand": 0.621874,
+          "dim_region.region_id": 0.609492,
+          "fact_order.region_id": 0.609492,
+          "dim_product.product_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 5,
+          "complete": true,
+          "selected": [
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 5,
+          "complete": true,
+          "selected": [
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 5,
+          "complete": true,
+          "selected": [
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 5,
+          "complete": true,
+          "selected": [
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 9,
+          "hits": 5,
+          "complete": true,
+          "selected": [
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 9,
+          "hits": 5,
+          "complete": true,
+          "selected": [
+            "dim_product.product_id",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "H01": {
+      "question": "华北地区相机品类有多少笔订单？无订单时返回零。",
+      "required": [
+        "dim_product.category",
+        "dim_product.product_id",
+        "dim_region.region_id",
+        "dim_region.region_name",
+        "fact_order.order_id",
+        "fact_order.product_id",
+        "fact_order.region_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_product.category": 1.0,
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "dim_region.region_name": 0.707544,
+          "dim_product.brand": 0.703152,
+          "fact_order.date_id": 0.695794,
+          "dim_product.product_name": 0.67734,
+          "fact_order.order_quantity": 0.666358,
+          "dim_product.product_id": 0.618934,
+          "fact_order.product_id": 0.618934,
+          "dim_region.region_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_product.category": 1.0,
+          "dim_region.region_name": 0.910468,
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "dim_product.brand": 0.703152,
+          "fact_order.date_id": 0.695794,
+          "dim_product.product_name": 0.67734,
+          "fact_order.order_quantity": 0.666358,
+          "dim_region.province": 0.653205,
+          "dim_product.product_id": 0.618934,
+          "fact_order.product_id": 0.618934,
+          "dim_region.region_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.region_id"
+          ]
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 6,
+          "complete": false,
+          "selected": [
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "fact_order.order_id"
+          ]
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 7,
+          "complete": true,
+          "selected": [
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 7,
+          "complete": true,
+          "selected": [
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 10,
+          "hits": 7,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 10,
+          "hits": 7,
+          "complete": true,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "H02": {
+      "question": "买过 Apple Watch Ultra 的顾客去重后有多少位？",
+      "required": [
+        "dim_product.product_id",
+        "dim_product.product_name",
+        "fact_order.customer_id",
+        "fact_order.product_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_customer.customer_name": 0.699028,
+          "dim_customer.customer_id": 0.646893,
+          "fact_order.customer_id": 0.646893,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_product.product_name": 0.82796,
+          "dim_product.brand": 0.808292,
+          "dim_customer.customer_name": 0.699028,
+          "dim_customer.customer_id": 0.646893,
+          "fact_order.customer_id": 0.646893,
+          "dim_product.category": 0.614711,
+          "dim_product.product_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 2,
+          "complete": false,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [
+            "dim_product.product_id",
+            "dim_product.product_name"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_product.brand",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 7,
+          "hits": 2,
+          "complete": false,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_id",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [
+            "dim_product.product_id",
+            "dim_product.product_name"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 7,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_product.brand",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 7,
+          "hits": 2,
+          "complete": false,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_id",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [
+            "dim_product.product_id",
+            "dim_product.product_name"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 7,
+          "hits": 4,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.customer_name",
+            "dim_product.brand",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "fact_order.customer_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "H03": {
+      "question": "白银会员买耳机的订单中，金额最大的一单是多少钱？",
+      "required": [
+        "dim_customer.customer_id",
+        "dim_customer.member_level",
+        "dim_product.category",
+        "dim_product.product_id",
+        "fact_order.customer_id",
+        "fact_order.order_amount",
+        "fact_order.product_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "fact_order.order_amount": 0.879322,
+          "dim_customer.member_level": 0.827634,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "fact_order.order_quantity": 0.666358,
+          "dim_customer.customer_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_customer.member_level": 1.0,
+          "dim_product.category": 1.0,
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "dim_date.quarter": 0.671561,
+          "fact_order.order_quantity": 0.666358,
+          "dim_product.product_name": 0.6614,
+          "dim_customer.customer_id": null,
+          "dim_date.date_id": null,
+          "dim_product.product_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": false,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id"
+          ],
+          "never_recalled": [
+            "dim_product.category",
+            "dim_product.product_id"
+          ],
+          "dropped": [
+            "fact_order.product_id"
+          ]
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 6,
+          "complete": false,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "dim_product.category",
+            "dim_product.product_id",
+            "fact_order.customer_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "fact_order.order_amount"
+          ]
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 5,
+          "complete": false,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [
+            "dim_product.category",
+            "dim_product.product_id"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 7,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "dim_product.category",
+            "dim_product.product_id",
+            "fact_order.customer_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 9,
+          "hits": 5,
+          "complete": false,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [
+            "dim_product.category",
+            "dim_product.product_id"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 9,
+          "hits": 7,
+          "complete": true,
+          "selected": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "dim_product.category",
+            "dim_product.product_id",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "H04": {
+      "question": "本月华东买家的平均每笔订单金额是多少？按订单而非人数计算，精确到分。",
+      "required": [
+        "dim_region.region_id",
+        "dim_region.region_name",
+        "fact_order.date_id",
+        "fact_order.order_amount",
+        "fact_order.region_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "fact_order.order_quantity": 0.671834,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_region.region_name": 1.0,
+          "fact_order.order_amount": 0.879322,
+          "fact_order.order_id": 0.812663,
+          "fact_order.date_id": 0.695794,
+          "dim_product.brand": 0.691924,
+          "fact_order.order_quantity": 0.671834,
+          "dim_region.province": 0.607394,
+          "dim_product.product_id": null,
+          "dim_region.region_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.product_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 2,
+          "complete": false,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [
+            "dim_region.region_id",
+            "dim_region.region_name"
+          ],
+          "dropped": [
+            "fact_order.region_id"
+          ]
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 5,
+          "complete": true,
+          "selected": [
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 7,
+          "hits": 3,
+          "complete": false,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [
+            "dim_region.region_id",
+            "dim_region.region_name"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 7,
+          "hits": 5,
+          "complete": true,
+          "selected": [
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 7,
+          "hits": 3,
+          "complete": false,
+          "selected": [
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [
+            "dim_region.region_id",
+            "dim_region.region_name"
+          ],
+          "dropped": []
+        },
+        "three_routes": {
+          "candidates": 7,
+          "hits": 5,
+          "complete": true,
+          "selected": [
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.date_id",
+            "fact_order.order_amount",
+            "fact_order.order_id",
+            "fact_order.order_quantity",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": []
+        }
+      }
+    },
+    "H05": {
+      "question": "2025 年一季度，黄金会员在华东地区买了哪些品类，各品类合计销售额多少？",
+      "required": [
+        "dim_customer.customer_id",
+        "dim_customer.member_level",
+        "dim_product.category",
+        "dim_product.product_id",
+        "dim_region.region_id",
+        "dim_region.region_name",
+        "fact_order.customer_id",
+        "fact_order.date_id",
+        "fact_order.order_amount",
+        "fact_order.product_id",
+        "fact_order.region_id"
+      ],
+      "pool": {
+        "fields_only": {
+          "dim_product.category": 1.0,
+          "fact_order.order_amount": 1.0,
+          "fact_order.order_quantity": 0.812839,
+          "dim_region.region_name": 0.710967,
+          "dim_product.brand": 0.703152,
+          "dim_product.product_name": 0.67734,
+          "dim_customer.member_level": 0.670104,
+          "dim_product.product_id": 0.618934,
+          "fact_order.product_id": 0.618934,
+          "dim_region.province": 0.605815,
+          "dim_customer.customer_id": null,
+          "dim_region.region_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.region_id": null
+        },
+        "three_routes": {
+          "dim_product.category": 1.0,
+          "fact_order.order_amount": 1.0,
+          "dim_region.region_name": 0.889162,
+          "fact_order.order_quantity": 0.812839,
+          "dim_customer.member_level": 0.746331,
+          "dim_product.brand": 0.703152,
+          "dim_product.product_name": 0.67734,
+          "dim_region.province": 0.636132,
+          "dim_product.product_id": 0.618934,
+          "fact_order.product_id": 0.618934,
+          "dim_customer.customer_id": null,
+          "dim_region.region_id": null,
+          "fact_order.customer_id": null,
+          "fact_order.date_id": null,
+          "fact_order.order_id": null,
+          "fact_order.region_id": null
+        }
+      },
+      "6": {
+        "fields_only": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "fact_order.order_amount",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.region_id"
+          ]
+        },
+        "three_routes": {
+          "candidates": 6,
+          "hits": 4,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "fact_order.order_amount",
+            "fact_order.order_quantity",
+            "fact_order.product_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.customer_id",
+            "fact_order.date_id",
+            "fact_order.region_id"
+          ]
+        }
+      },
+      "8": {
+        "fields_only": {
+          "candidates": 8,
+          "hits": 7,
+          "complete": false,
+          "selected": [
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.order_amount",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id"
+          ]
+        },
+        "three_routes": {
+          "candidates": 8,
+          "hits": 7,
+          "complete": false,
+          "selected": [
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.order_amount",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id"
+          ]
+        }
+      },
+      "10": {
+        "fields_only": {
+          "candidates": 10,
+          "hits": 7,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.order_amount",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id"
+          ]
+        },
+        "three_routes": {
+          "candidates": 10,
+          "hits": 7,
+          "complete": false,
+          "selected": [
+            "dim_product.brand",
+            "dim_product.category",
+            "dim_product.product_id",
+            "dim_product.product_name",
+            "dim_region.region_id",
+            "dim_region.region_name",
+            "fact_order.order_amount",
+            "fact_order.order_quantity",
+            "fact_order.product_id",
+            "fact_order.region_id"
+          ],
+          "never_recalled": [],
+          "dropped": [
+            "dim_customer.customer_id",
+            "dim_customer.member_level",
+            "fact_order.customer_id",
+            "fact_order.date_id"
+          ]
+        }
+      }
+    }
+  },
+  "matches_unlimited_report": true
+}

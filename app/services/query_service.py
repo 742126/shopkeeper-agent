@@ -9,6 +9,7 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from app.agent.context import DataAgentContext
 from app.agent.graph import graph
 from app.agent.state import DataAgentState
+from app.clients.request_embeddings import RequestEmbeddings
 from app.repositories.es.value_es_repository import ValueESRepository
 from app.repositories.mysql.dw.dw_mysql_repository import DWMySQLRepository
 from app.repositories.mysql.meta.meta_mysql_repository import MetaMySQLRepository
@@ -39,15 +40,16 @@ class QueryService:
         if turn and turn.history:
             state["query"] = turn.prompt(query)
             state["retrieval_query"] = " ".join((*turn.history, query))
-        context = DataAgentContext(
-            column_qdrant_repository=self.column_qdrant_repository,
-            embedding_client=self.embedding_client,
-            metric_qdrant_repository=self.metric_qdrant_repository,
-            value_es_repository=self.value_es_repository,
-            meta_mysql_repository=self.meta_mysql_repository,
-            dw_mysql_repository=self.dw_mysql_repository,
-        )
-        async for chunk in graph.astream(
-            input=state, context=context, stream_mode="custom"
-        ):
-            yield chunk
+        async with RequestEmbeddings(self.embedding_client) as encoder:
+            context = DataAgentContext(
+                column_qdrant_repository=self.column_qdrant_repository,
+                embedding_client=encoder,
+                metric_qdrant_repository=self.metric_qdrant_repository,
+                value_es_repository=self.value_es_repository,
+                meta_mysql_repository=self.meta_mysql_repository,
+                dw_mysql_repository=self.dw_mysql_repository,
+            )
+            async for chunk in graph.astream(
+                input=state, context=context, stream_mode="custom"
+            ):
+                yield chunk

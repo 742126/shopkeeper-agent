@@ -8,6 +8,7 @@ from contextlib import ExitStack, closing
 from pathlib import Path
 from unittest.mock import patch
 
+from app.clients.request_embeddings import RequestEmbeddings
 from app.evaluation.cases import CASES, reference_rows
 from app.evaluation.scoring import describe_retrieval, score_answers, score_retrieval
 
@@ -82,7 +83,12 @@ async def online(query, context):
     return out
 
 
-async def evaluate(live=False):
+async def run_scoped(fn, query, context):
+    async with RequestEmbeddings(context["embedding_client"]) as encoder:
+        return await fn(query, {**context, "embedding_client": encoder})
+
+
+async def evaluate(live=False, *, retrieval_probe=None):
     from langchain_core.runnables import RunnableLambda
 
     from app.api.lifespan import lifespan
@@ -159,13 +165,16 @@ async def evaluate(live=False):
                     if live:
                         try:
                             answers[case.id] = await asyncio.wait_for(
-                                online(case.question, context), timeout=90
+                                run_scoped(online, case.question, context), timeout=90
                             )
                         except Exception as exc:
                             answers[case.id] = {"error": type(exc).__name__}
                         continue
                     try:
-                        observed = await probe(case.question, context)
+                        if retrieval_probe is None:
+                            observed = await run_scoped(probe, case.question, context)
+                        else:
+                            observed = await retrieval_probe(case.question, context)
                         retrieval.append(describe_retrieval(case, *observed))
                     except Exception as exc:
                         failure = describe_retrieval(case, set(), set(), set(), set())

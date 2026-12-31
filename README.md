@@ -30,6 +30,23 @@
 
 构建索引后运行 `uv run python -m app.scripts.evaluate --out tmp/retrieval.json`，即可检查每道题的漏召字段。详见[逐题报告](evaluation/retrieval.json)。
 
+### 多找全的字段来自哪里
+
+原实验中，三路检索平均多返回 1.34 列。为排除候选数量的影响，另做[逐题等列数对照](evaluation/budget.md)，维度表和事实表的关联键都占名额。每题最多 8 列时，两组每题列数相同，平均 7.50 列，找全必需字段的题数分别为 **17/30、25/30**。例如按品类计算客单价时，单靠字段匹配漏了订单金额，指标依赖补回了这列。仍有 5 题缺列，详见[逐题结果](evaluation/budget.json)。这是离线排序实验，线上工作流没有强制截到 8 列。
+
+### 三条分支需要编码三次吗
+
+字段、指标和本地取值索引都使用同一个查询编码器。[请求级复用](app/clients/request_embeddings.py)让不同分支等待同一个关键词的异步任务。成功后按需返回向量副本，失败允许下一次重试。单个分支取消时其他分支可以继续，整个请求结束时清理任务和向量。不同请求之间不共享关键词。Elasticsearch 取值检索仍走文本匹配。
+
+在相同的 30 道样例题上，关闭模型扩词，每题交替先跑复用组或对照组。[配对回放](evaluation/embedding_reuse.json)中实际调用 BGE 查询编码接口 **465 → 155 次**。逐题对比仅字段组和三路组的字段集合、命中的指标 ID 和字段取值对，30 题均一致。这里不比较分数或排序，也不据此推断端到端提速、生成费用或 SQL 准确率。模型扩词开启后，各分支用词会有差异。
+
+完成样例索引构建后，停止占用本地 Qdrant 的进程，在项目根目录依次运行这两个命令。两项实验均使用默认 local 配置，无需对话模型密钥。
+
+```sh
+uv run python -m app.scripts.evaluate_budget --out tmp/budget.json
+uv run python -m app.scripts.embedding_benchmark --out tmp/embedding_reuse.json
+```
+
 ## 先跑一遍固定回答的回归测试
 
 准备 Python 3.14、uv。以下命令在项目根目录运行。首次构建会下载 BAAI/bge-small-zh-v1.5，在 CPU 上编码。回放替换语言模型回复，不需要模型 API 密钥。已缓存模型时可设置 HF_HUB_OFFLINE=1。
